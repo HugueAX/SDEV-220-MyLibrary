@@ -5,6 +5,7 @@
         <article class="book">
             <h2><a href="{% url 'book_detail' pk=book.pk %}">{{ book.title }}</a></h2>
             <p>{{ book.author }}</p>
+            <p>{{ book.status }}</p>
         </article>
     {% endfor %}
 {% endblock %}
