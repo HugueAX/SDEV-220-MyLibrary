@@ -1,20 +1,10 @@
-<!DOCTYPE html>
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>My Library</title>
-    </head>
-    <body>
-        <header>
-            <h1><a href="/">My Library</a></h1>
-        </header>
+{% extends "library/base.html" %}
 
-        {% for book in books %}
-            <article>
-                <h2><a href="">{{ book.title }}</a></h2>
-                <p>{{ book.author }}</p>
-            </article>
-        {% endfor %}
-
-    </body>
-</html>
+{% block content %}
+    {% for book in books %}
+        <article class="book">
+            <h2><a href="">{{ book.title }}</a></h2>
+            <p>{{ book.author }}</p>
+        </article>
+    {% endfor %}
+{% endblock %}
