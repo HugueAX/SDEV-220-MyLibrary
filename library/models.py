@@ -5,7 +5,7 @@ from django.utils import timezone
 class Book(models.Model):
     author = models.CharField(max_length=50)
     title = models.CharField(max_length=50)
-    book_id = models.CharField(max_length=13, unique=True)
+    book_id = models.CharField(max_length=13, unique=True, primary_key=True)
     status = models.CharField(max_length=50, default="Available")
 
     def display_details(self):
