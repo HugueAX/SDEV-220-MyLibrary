@@ -1,12 +1,29 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from django.utils import timezone
 from .models import Book
 from .forms import BookForm
+from django.db.models import Q
 
 # Create your views here.
+#def book_list(request):
+#    books = Book.objects.all().order_by('author')
+#    return render(request, 'library/book_list.html', {'books': books})
+
 def book_list(request):
+    query = request.GET.get('q', '')
     books = Book.objects.all().order_by('author')
-    return render(request, 'library/book_list.html', {'books': books})
+
+    if query:
+        books = books.filter(
+            Q(title__icontains=query) |
+            Q(author__icontains=query) |
+            Q(book_id__icontains=query)
+        )
+
+    return render(request, 'library/book_list.html', {
+        'books': books,
+        'query': query,
+    })
+
 
 def book_detail(request, pk):
     book = get_object_or_404(Book, pk=pk)
